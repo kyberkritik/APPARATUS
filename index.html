@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desert Fox Brewery - Cerveza Enteógena desde 1984</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Permanent+Marker&family=Rock+Salt&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rock Salt', cursive;
+            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 25%, #6b2c91 50%, #c94b4b 75%, #ff8c42 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Animación de estrellas flotantes */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        
+        .star {
+            width: 30px;
+            height: 30px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .cactus {
+            width: 50px;
+            height: 50px;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        .geometric {
+            width: 40px;
+            height: 40px;
+            animation: rotate360 15s linear infinite, float 10s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-30px) translateX(20px); }
+            50% { transform: translateY(-60px) translateX(-20px); }
+            75% { transform: translateY(-30px) translateX(10px); }
+        }
+        
+        @keyframes rotate360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        /* Header */
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo-container {
+            display: inline-block;
+            position: relative;
+        }
+        
+        .logo {
+            width: 150px;
+            height: 150px;
+            filter: drop-shadow(0 0 20px #ff00ff);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 3.5em;
+            text-shadow: 0 0 20px #00ff00, 0 0 40px #ff00ff;
+            margin: 20px 0;
+            letter-spacing: 5px;
+            animation: textGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 20px #00ff00, 0 0 40px #ff00ff; }
+            50% { text-shadow: 0 0 40px #00ff00, 0 0 80px #ff00ff, 0 0 100px #00ffff; }
+        }
+        
+        .tagline {
+            font-size: 1.2em;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-family: 'Permanent Marker', cursive;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+        
+        .hero-image {
+            width: 500px;
+            max-width: 90%;
+            margin: 30px auto;
+            filter: drop-shadow(0 0 30px rgba(255, 0, 255, 0.8));
+            animation: heroFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        .hero h2 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2.5em;
+            margin: 20px 0;
+            color: #00ff00;
+            text-shadow: 0 0 10px #000;
+        }
+        
+        .hero p {
+            font-size: 1.1em;
+            max-width: 800px;
+            line-height: 1.8;
+            margin: 20px auto;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        /* Sección de Cervezas */
+        .beers-section {
+            position: relative;
+            z-index: 2;
+            padding: 80px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+        
+        .beers-section h2 {
+            font-family: 'Creepster', cursive;
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 60px;
+            text-shadow: 0 0 20px #ff00ff;
+        }
+        
+        .beers-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .beer-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid;
+            border-radius: 20px;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .beer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30%, 30%); }
+        }
+        
+        .beer-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+        
+        .atomic-lager {
+            border-color: #00ff00;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+        }
+        
+        .atomic-lager:hover {
+            box-shadow: 0 0 60px rgba(0, 255, 0, 0.8);
+        }
+        
+        .ruby-pilsner {
+            border-color: #ff0066;
+            box-shadow: 0 0 30px rgba(255, 0, 102, 0.5);
+        }
+        
+        .ruby-pilsner:hover {
+            box-shadow: 0 0 60px rgba(255, 0, 102, 0.8);
+        }
+        
+        .purple-dunkel {
+            border-color: #9900ff;
+            box-shadow: 0 0 30px rgba(153, 0, 255, 0.5);
+        }
+        
+        .purple-dunkel:hover {
+            box-shadow: 0 0 60px rgba(153, 0, 255, 0.8);
+        }
+        
+        .beer-card h3 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .beer-icon {
+            width: 120px;
+            height: 120px;
+            margin: 20px auto;
+            filter: drop-shadow(0 0 15px currentColor);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .beer-card p {
+            font-size: 0.9em;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .abv {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.2em;
+            margin-top: 15px;
+            color: #ffcc00;
+        }
+        
+        /* Historia Section */
+        .history-section {
+            position: relative;
+            z-index: 2;
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .history-section h2 {
+            font-family: 'Creepster', cursive;
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px #ffcc00;
+        }
+        
+        .history-content {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 204, 0, 0.5);
+            line-height: 1.8;
+            font-size: 1em;
+        }
+        
+        .history-content p {
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .quote {
+            font-style: italic;
+            border-left: 4px solid #00ff00;
+            padding-left: 20px;
+            margin: 30px 0;
+            color: #00ffff;
+            font-family: 'Permanent Marker', cursive;
+        }
+        
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        footer p {
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: #00ff00;
+            text-decoration: none;
+            margin: 0 15px;
+            font-family: 'Permanent Marker', cursive;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .hero h2 { font-size: 1.8em; }
+            .beers-section h2 { font-size: 2em; }
+            .beer-card { width: 100%; }
+            .hero-image { width: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos flotantes animados -->
+    <div id="floating-container"></div>
+    
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='foxGlow'%3E%3Cstop offset='0%25' style='stop-color:%23ffff00;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ff00ff;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='95' fill='url(%23foxGlow)' opacity='0.3'/%3E%3Cpath d='M100 40 L80 80 L60 70 L70 90 L50 100 L70 110 L60 130 L80 120 L100 160 L120 120 L140 130 L130 110 L150 100 L130 90 L140 70 L120 80 Z' fill='%23ff6600' stroke='%23ffff00' stroke-width='2'/%3E%3Ccircle cx='85' cy='90' r='8' fill='%2300ffff'/%3E%3Ccircle cx='115' cy='90' r='8' fill='%2300ffff'/%3E%3Cpath d='M100 100 L90 110 L100 115 L110 110 Z' fill='%23000'/%3E%3Cpath d='M70 85 Q100 60 130 85' stroke='%23ffff00' stroke-width='3' fill='none'/%3E%3Cpath d='M100 160 Q80 180 60 170 M100 160 Q120 180 140 170' stroke='%23ff6600' stroke-width='3' fill='none'/%3E%3C/svg%3E" alt="Desert Fox Logo" class="logo">
+        </div>
+        <h1>DESERT FOX BREWERY</h1>
+        <p class="tagline">🌵 Cerveza Visionaria del Desierto Californiano 🦊</p>
+    </header>
+    
+    <section class="hero">
+        <h2>El Camino del Guerrero Cervecero</h2>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23001a33'/%3E%3Cellipse cx='300' cy='350' rx='250' ry='40' fill='%2300ccff' opacity='0.3'/%3E%3Crect x='250' y='300' width='100' height='50' fill='%2300ffff' opacity='0.6'/%3E%3Cellipse cx='300' cy='300' rx='50' ry='10' fill='%2300ccff' opacity='0.5'/%3E%3Cpath d='M280 240 Q300 200 320 240' fill='%23ffcc00' stroke='%23ff6600' stroke-width='2'/%3E%3Cellipse cx='285' cy='245' rx='5' ry='8' fill='%23000'/%3E%3Cellipse cx='315' cy='245' rx='5' ry='8' fill='%23000'/%3E%3Cpath d='M295 255 L305 255 L300 260 Z' fill='%23ff6600'/%3E%3Cpath d='M270 235 L260 220 L255 235 M330 235 L340 220 L345 235' fill='%23ffcc00'/%3E%3Cpath d='M300 240 L300 290 M300 260 L280 270 M300 260 L320 270 M300 290 L280 320 M300 290 L320 320' stroke='%23ffcc00' stroke-width='3' fill='none'/%3E%3Crect x='285' y='210' width='30' height='15' fill='%23000' rx='3'/%3E%3Cpath d='M150 350 Q150 320 160 320 L160 280 Q160 270 150 270 L150 260 Q160 260 160 250 L160 240 L150 240' stroke='%2300ff00' stroke-width='4' fill='none'/%3E%3Cpath d='M450 360 Q450 330 440 330 L440 290 Q440 280 450 280 L450 270 Q440 270 440 260 L440 250 L450 250' stroke='%2300ff00' stroke-width='4' fill='none'/%3E%3Ccircle cx='100' cy='80' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='150' cy='60' r='2' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='450' cy='90' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='500' cy='70' r='2' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='520' cy='110' r='2' fill='%23ffffff' opacity='0.8'/%3E%3C/svg%3E" alt="Hombre Pájaro en la Alberca" class="hero-image">
+        <p>En el vasto desierto de California, donde el sol derrite las realidades y los coyotes cantan canciones olvidadas, nace una cerveza que no es solo bebida... es un portal.</p>
+        <p>Desde 1984, seguimos las enseñanzas del zorro del desierto, guardián de los secretos antiguos.</p>
+    </section>
+    
+    <section class="beers-section">
+        <h2>🍺 Nuestras Pociones Sagradas 🍺</h2>
+        <div class="beers-container">
+            <div class="beer-card atomic-lager">
+                <h3>Atomic Lager</h3>
+                <div class="beer-icon">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cdefs%3E%3ClinearGradient id='atomicGreen' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300ff00;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%2300ff00;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%2300cc00;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='30' y='40' width='40' height='80' fill='%23ffcc00' opacity='0.3'/%3E%3Crect x='32' y='42' width='36' height='75' fill='url(%23atomicGreen)' opacity='0.9'/%3E%3Cellipse cx='50' cy='42' rx='18' ry='5' fill='%23ccff00'/%3E%3Cpath d='M50 30 L55 40 L45 40 Z' fill='%23ffcc00'/%3E%3Ccircle cx='50' cy='60' r='3' fill='%23ffff00' opacity='0.8'/%3E%3Ccircle cx='45' cy='80' r='2' fill='%23ffff00' opacity='0.8'/%3E%3Ccircle cx='55' cy='90' r='2' fill='%23ffff00' opacity='0.8'/%3E%3Ccircle cx='50' cy='100' r='2' fill='%23ffff00' opacity='0.8'/%3E%3C/svg%3E" style="width:100%;height:100%;">
+                </div>
+                <p>Verde fosforescente como las luces de un ovni sobre el desierto de Mojave. Esta lager te transporta a dimensiones donde el tiempo se derrite como un reloj de Dalí.</p>
+                <p class="abv">⚡ 5.5% ABV ⚡</p>
+                <p><em>"La puerta se abre solo para aquellos que ven"</em></p>
+            </div>
+            
+            <div class="beer-card ruby-pilsner">
+                <h3>Ruby Pilsner</h3>
+                <div class="beer-icon">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cdefs%3E%3ClinearGradient id='rubyRed' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ff0066;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23cc0033;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23990033;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M35 40 L65 40 L70 120 L30 120 Z' fill='%23ffcccc' opacity='0.3'/%3E%3Cpath d='M37 42 L63 42 L68 118 L32 118 Z' fill='url(%23rubyRed)' opacity='0.9'/%3E%3Cellipse cx='50' cy='42' rx='13' ry='4' fill='%23ff3366'/%3E%3Cpath d='M50 25 L56 40 L44 40 Z' fill='%23ffcc00'/%3E%3Ccircle cx='50' cy='70' r='4' fill='%23ff99cc' opacity='0.6'/%3E%3Ccircle cx='45' cy='90' r='3' fill='%23ff99cc' opacity='0.6'/%3E%3Ccircle cx='55' cy='85' r='3' fill='%23ff99cc' opacity='0.6'/%3E%3C/svg%3E" style="width:100%;height:100%;">
+                </div>
+                <p>Rubí vibrante como el sol del atardecer sobre las dunas rojas. Cada sorbo es un paso más profundo en el nagual, donde los guerreros encuentran su poder.</p>
+                <p class="abv">💎 4.8% ABV 💎</p>
+                <p><em>"El camino del corazón tiene conocimiento"</em></p>
+            </div>
+            
+            <div class="beer-card purple-dunkel">
+                <h3>Purple Dunkel</h3>
+                <div class="beer-icon">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cdefs%3E%3ClinearGradient id='purpleDark' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%239900ff;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%236600cc;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%234d0099;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 45 L68 45 L68 125 L32 125 Z' fill='%23330066' opacity='0.4'/%3E%3Cpath d='M34 47 L66 47 L66 123 L34 123 Z' fill='url(%23purpleDark)' opacity='0.95'/%3E%3Cellipse cx='50' cy='47' rx='16' ry='4' fill='%23aa66ff'/%3E%3Cpath d='M50 30 L57 45 L43 45 Z' fill='%23ffcc00'/%3E%3Ccircle cx='50' cy='70' r='5' fill='%23cc99ff' opacity='0.5'/%3E%3Ccircle cx='44' cy='90' r='4' fill='%23cc99ff' opacity='0.5'/%3E%3Ccircle cx='56' cy='95' r='3' fill='%23cc99ff' opacity='0.5'/%3E%3Ccircle cx='50' cy='110' r='3' fill='%23cc99ff' opacity='0.5'/%3E%3C/svg%3E" style="width:100%;height:100%;">
+                </div>
+                <p>Púrpura profunda como el cielo nocturno del desierto cuando las estrellas susurran secretos. Esta dunkel es el aliado perfecto para ver más allá del velo.</p>
+                <p class="abv">🌙 6.2% ABV 🌙</p>
+                <p><em>"En la oscuridad, la luz interior brilla más fuerte"</em></p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="history-section">
+        <h2>📖 El Origen de la Visión 📖</h2>
+        <div class="history-content">
+            <p><strong>1984</strong> - En lo profundo del desierto de California, donde las serpientes de cascabel meditan bajo el sol implacable y los cactus saguaro guardan secretos milenarios, dos buscadores de verdades encontraron algo más que cerveza: encontraron un camino.</p>
+            
+            <p>Inspirados por las enseñanzas de don Juan Matus y los viajes de Carlos Castañeda por el desierto de Sonora, fundaron Desert Fox Brewery en un antiguo saloon abandonado cerca de Joshua Tree. La leyenda dice que un zorro del desierto apareció la primera noche de luna llena, sus ojos brillando con sabiduría ancestral.</p>
+            
+            <div class="quote">
+                "Un guerrero trata todo con respeto y no pisotea nada a menos que tenga que hacerlo" - Don Juan Matus
+            </div>
+            
+            <p>Nuestras cervezas no son solo bebidas fermentadas. Son experiencias sensoriales diseñadas para expandir la percepción. Cada receta fue revelada durante ceremonias bajo las estrellas del desierto, donde los ritmos del stoner rock se mezclaban con los cantos antiguos del viento.</p>
+            
+            <p>La <strong>Atomic Lager</strong> nació cuando un rayo verde atravesó el cielo durante una tormenta eléctrica en 1985. La <strong>Ruby Pilsner</strong> fue inspirada por las puestas de sol color rubí sobre las montañas rojas. Y la <strong>Purple Dunkel</strong> llegó en un sueño lúcido durante el solsticio de invierno de 1986.</p>
+            
+            <p>Hoy, más de 40 años después, seguimos el mismo camino. Cada botella es una invitación a dejar atrás el mundo ordinario y adentrarse en el nagual, donde todo es posible y nada es lo que parece.</p>
+            
+            <div class="quote">
+                "Para el guerrero, no hay nada ofensivo en los actos de sus semejantes mientras él mismo esté actuando dentro de los límites apropiados" - Don Juan Matus
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>🦊 Desert Fox Brewery 🦊</p>
+        <p>Desde 1984 - Joshua Tree, California</p>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Email</a>
+        </div>
+        <p style="font-size: 0.8em; margin-top: 20px;">🍄 Bebe responsablemente. El viaje es interno. 🍄</p>
+        <p style="font-size: 0.7em; opacity: 0.7;">© 2025 Desert Fox Brewery. Todos los derechos reservados.</p>
+    </footer>
+    
+    <script>
+        // Crear elementos flotantes animados
+        const container = document.getElementById('floating-container');
+        const numElements = 30;
+        
+        // SVG de estrellas geométricas
+        const starSVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 5 L28 22 L45 25 L28 28 L25 45 L22 28 L5 25 L22 22 Z' fill='%23ffff00' opacity='0.8'/%3E%3Ccircle cx='25' cy='25' r='3' fill='%23ffffff'/%3E%3C/svg%3E";
+        
+        // SVG de cactus geométricos
+        const cactusSVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 80'%3E%3Crect x='20' y='20' width='10' height='50' fill='%2300ff00' /%3E%3Crect x='15' y='30' width='8' height='15' fill='%2300ff00' /%3E%3Crect x='27' y='35' width='8' height='15' fill='%2300ff00' /%3E%3Ccircle cx='25' cy='20' r='5' fill='%2300ff00' /%3E%3C/svg%3E";
+        
+        // SVG de formas geométricas
+        const geometricSVGs = [
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpolygon points='25,5 45,45 5,45' fill='none' stroke='%23ff00ff' stroke-width='2'/%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect x='10' y='10' width='30' height='30' fill='none' stroke='%2300ffff' stroke-width='2' transform='rotate(45 25 25)'/%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='15' fill='none' stroke='%23ffff00' stroke-width='2'/%3E%3Ccircle cx='25' cy='25' r='5' fill='%23ffff00'/%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpolygon points='25,10 40,20 40,35 25,45 10,35 10,20' fill='none' stroke='%23ff6600' stroke-width='2'/%3E%3C/svg%3E"
+        ];
+        
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.className = 'floating-element';
+            
+            const types = ['star', 'cactus', 'geometric'];
+            const type = types[Math.floor(Math.random() * types.length)];
+            
+            const img = document.createElement('img');
+            
+            if (type === 'star') {
+                img.src = starSVG;
+                element.classList.add('star');
+            } else if (type === 'cactus') {
+                img.src = cactusSVG;
+                element.classList.add('cactus');
+            } else {
+                img.src = geometricSVGs[Math.floor(Math.random() * geometricSVGs.length)];
+                element.classList.add('geometric');
+            }
+            
+            img.style.width = '100%';
+            img.style.height = '100%';
+            element.appendChild(img);
+            
+            // Posición aleatoria
+            element.style.left = Math.random() * 100 + '%';
+            element.style.top = Math.random() * 100 + '%';
+            
+            // Delay de animación aleatorio
+            element.style.animationDelay = Math.random() * 5 + 's';
+            
+            container.appendChild(element);
+            
+            // Mover elementos continuamente
+            animateElement(element);
+        }
+        
+        function animateElement(element) {
+            const duration = 15000 + Math.random() * 10000; // 15-25 segundos
+            const newX = Math.random() * window.innerWidth;
+            const newY = Math.random() * window.innerHeight;
+            
+            element.animate([
+                { left: element.offsetLeft + 'px', top: element.offsetTop + 'px' },
+                { left: newX + 'px', top: newY + 'px' }
+            ], {
+                duration: duration,
+                easing: 'ease-in-out'
+            }).onfinish = () => animateElement(element);
+        }
+        
+        // Crear elementos flotantes
+        for (let i = 0; i < numElements; i++) {
+            createFloatingElement();
+        }
+        
+        // Efecto parallax al hacer scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating-element');
+            
+            parallaxElements.forEach((el, index) => {
+                const speed = 0.5 + (index % 3) * 0.2;
+                const yPos = -(scrolled * speed);
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+        
+        // Efecto de brillo en las tarjetas al pasar el mouse
+        const beerCards = document.querySelectorAll('.beer-card');
+        beerCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', x + 'px');
+                card.style.setProperty('--mouse-y', y + 'px');
+            });
+        });
+        
+        // Efecto de rotación suave en el logo
+        const logo = document.querySelector('.logo');
+        let rotation = 0;
+        
+        setInterval(() => {
+            rotation += 0.5;
+            if (rotation >= 360) rotation = 0;
+            logo.style.transform = `rotate(${Math.sin(rotation * Math.PI / 180) * 10}deg)`;
+        }, 50);
+        
+        // Crear partículas de luz que siguen al cursor
+        let particles = [];
+        
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.9) { // Solo crear partículas ocasionalmente
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.borderRadius = '50%';
+                particle.style.backgroundColor = ['#00ff00', '#ff00ff', '#00ffff', '#ffff00'][Math.floor(Math.random() * 4)];
+                particle.style.left = e.clientX + 'px';
+                particle.style.top = e.clientY + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1000';
+                particle.style.opacity = '1';
+                
+                document.body.appendChild(particle);
+                
+                // Animar y eliminar
+                particle.animate([
+                    { opacity: 1, transform: 'translate(0, 0) scale(1)' },
+                    { opacity: 0, transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) scale(0)` }
+                ], {
+                    duration: 2000,
+                    easing: 'ease-out'
+                }).onfinish = () => particle.remove();
+            }
+        });
+        
+        // Efecto de respiración en la imagen hero
+        const heroImage = document.querySelector('.hero-image');
+        let breatheScale = 1;
+        let breatheDirection = 0.001;
+        
+        setInterval(() => {
+            breatheScale += breatheDirection;
+            if (breatheScale >= 1.05 || breatheScale <= 0.95) {
+                breatheDirection *= -1;
+            }
+            heroImage.style.transform = `scale(${breatheScale})`;
+        }, 50);
+        
+        // Console message
+        console.log('%c🦊 Bienvenido al Desert Fox Brewery 🦊', 'color: #00ff00; font-size: 20px; font-weight: bold;');
+        console.log('%cEl zorro del desierto te observa...', 'color: #ff00ff; font-size: 14px;');
+    </script>
+</body>
+</html>
